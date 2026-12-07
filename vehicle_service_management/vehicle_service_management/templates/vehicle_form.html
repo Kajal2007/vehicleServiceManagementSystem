@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card form-card">
+    {% if customers %}
+    <form method="post">
+        <div class="form-group">
+            <label for="customer_id">Owner (Customer) *</label>
+            <select id="customer_id" name="customer_id" required>
+                <option value="">-- Select customer --</option>
+                {% for c in customers %}
+                <option value="{{ c.customer_id }}" {{ 'selected' if data.get('customer_id')|string == c.customer_id|string }}>{{ c.name }}</option>
+                {% endfor %}
+            </select>
+        </div>
+        <div class="form-group">
+            <label for="vehicle_number">Vehicle Number * (example: OD02AB1234)</label>
+            <input type="text" id="vehicle_number" name="vehicle_number" value="{{ data.get('vehicle_number', '') }}" maxlength="15" required>
+        </div>
+        <div class="form-group">
+            <label for="brand">Brand *</label>
+            <input type="text" id="brand" name="brand" value="{{ data.get('brand', '') }}" maxlength="50" required>
+        </div>
+        <div class="form-group">
+            <label for="model">Model *</label>
+            <input type="text" id="model" name="model" value="{{ data.get('model', '') }}" maxlength="50" required>
+        </div>
+        <div class="form-group">
+            <label for="vehicle_type">Vehicle Type *</label>
+            <select id="vehicle_type" name="vehicle_type" required>
+                <option value="">-- Select type --</option>
+                {% for t in vehicle_types %}
+                <option value="{{ t }}" {{ 'selected' if data.get('vehicle_type') == t }}>{{ t }}</option>
+                {% endfor %}
+            </select>
+        </div>
+        <div class="form-group">
+            <label for="year">Manufacturing Year *</label>
+            <input type="number" id="year" name="year" value="{{ data.get('year', '') }}" min="1980" max="2100" required>
+        </div>
+        <button type="submit" class="btn btn-green">Save</button>
+        <a href="{{ url_for('vehicles') }}" class="btn btn-gray">Cancel</a>
+    </form>
+    {% else %}
+    <p class="empty">Please <a href="{{ url_for('add_customer') }}">add a customer</a> first, then add a vehicle.</p>
+    {% endif %}
+</div>
+{% endblock %}

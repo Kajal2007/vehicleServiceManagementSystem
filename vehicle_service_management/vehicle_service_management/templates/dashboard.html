@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="stats">
+    <div class="stat"><div class="number">{{ stats.customers }}</div><div class="label">Customers</div></div>
+    <div class="stat purple"><div class="number">{{ stats.vehicles }}</div><div class="label">Vehicles</div></div>
+    <div class="stat blue"><div class="number">{{ stats.services }}</div><div class="label">Total Services</div></div>
+    <div class="stat yellow"><div class="number">{{ stats['Pending'] }}</div><div class="label">Pending</div></div>
+    <div class="stat blue"><div class="number">{{ stats['In Progress'] }}</div><div class="label">In Progress</div></div>
+    <div class="stat green"><div class="number">{{ stats['Completed'] }}</div><div class="label">Completed</div></div>
+    <div class="stat green"><div class="number">₹{{ '%.2f'|format(revenue) }}</div><div class="label">Completed Services Income</div></div>
+</div>
+
+<div class="card">
+    <h3>Recent Service Bookings</h3>
+    {% if recent %}
+    <div class="table-wrap">
+        <table>
+            <tr><th>ID</th><th>Vehicle No.</th><th>Customer</th><th>Service</th><th>Date</th><th>Status</th></tr>
+            {% for r in recent %}
+            <tr>
+                <td>{{ r.service_id }}</td><td>{{ r.vehicle_number }}</td><td>{{ r.name }}</td>
+                <td>{{ r.service_type }}</td><td>{{ r.service_date }}</td>
+                <td><span class="badge {{ r.status|replace(' ', '-') }}">{{ r.status }}</span></td>
+            </tr>
+            {% endfor %}
+        </table>
+    </div>
+    {% else %}
+    <p class="empty">No service bookings yet.</p>
+    {% endif %}
+</div>
+<a href="{{ url_for('book_service') }}" class="btn btn-green">+ Book New Service</a>
+{% endblock %}

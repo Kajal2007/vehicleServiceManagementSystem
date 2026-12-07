@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card form-card">
+    {% if vehicles %}
+    <form method="post">
+        <div class="form-group">
+            <label for="vehicle_id">Vehicle *</label>
+            <select id="vehicle_id" name="vehicle_id" required>
+                <option value="">-- Select vehicle --</option>
+                {% for v in vehicles %}
+                <option value="{{ v.vehicle_id }}" {{ 'selected' if data.get('vehicle_id')|string == v.vehicle_id|string }}>{{ v.vehicle_number }} - {{ v.brand }} {{ v.model }} ({{ v.customer_name }})</option>
+                {% endfor %}
+            </select>
+        </div>
+        <div class="form-group">
+            <label for="service_type">Service Type *</label>
+            <select id="service_type" name="service_type" required>
+                <option value="">-- Select service --</option>
+                {% for t in service_types %}
+                <option value="{{ t }}" {{ 'selected' if data.get('service_type') == t }}>{{ t }}</option>
+                {% endfor %}
+            </select>
+        </div>
+        <div class="form-group">
+            <label for="service_date">Service Date *</label>
+            <input type="date" id="service_date" name="service_date" value="{{ data.get('service_date', '') }}" required>
+        </div>
+        <div class="form-group">
+            <label for="description">Problem / Description (optional)</label>
+            <textarea id="description" name="description" rows="3" maxlength="255">{{ data.get('description', '') }}</textarea>
+        </div>
+        <button type="submit" class="btn btn-green">Book Service</button>
+        <a href="{{ url_for('services') }}" class="btn btn-gray">Cancel</a>
+    </form>
+    {% else %}
+    <p class="empty">No vehicles available. Please <a href="{{ url_for('add_vehicle') }}">add a vehicle</a> first.</p>
+    {% endif %}
+</div>
+{% endblock %}

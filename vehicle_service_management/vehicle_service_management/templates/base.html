@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ title }} - Vehicle Service Management</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+<div class="layout">
+    {% if session.admin %}
+    <aside class="sidebar">
+        <h2>VSMS</h2>
+        <div class="admin-name">Welcome, {{ session.admin }}</div>
+        <nav>
+            <a href="{{ url_for('dashboard') }}" class="{{ 'active' if request.endpoint == 'dashboard' }}">Dashboard</a>
+            <a href="{{ url_for('customers') }}" class="{{ 'active' if request.endpoint in ['customers', 'add_customer', 'edit_customer'] }}">Customers</a>
+            <a href="{{ url_for('vehicles') }}" class="{{ 'active' if request.endpoint in ['vehicles', 'add_vehicle', 'edit_vehicle'] }}">Vehicles</a>
+            <a href="{{ url_for('book_service') }}" class="{{ 'active' if request.endpoint == 'book_service' }}">Book Service</a>
+            <a href="{{ url_for('services') }}" class="{{ 'active' if request.endpoint in ['services', 'update_service', 'bill'] }}">Service Bookings</a>
+            <a href="{{ url_for('search') }}" class="{{ 'active' if request.endpoint == 'search' }}">Search Vehicle</a>
+            <a href="{{ url_for('logout') }}">Logout</a>
+        </nav>
+    </aside>
+    {% endif %}
+    <main class="content">
+        <h1 class="no-print">{{ title }}</h1>
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% for category, message in messages %}
+                <div class="message {{ category }}">{{ message }}</div>
+            {% endfor %}
+        {% endwith %}
+        {% block content %}{% endblock %}
+    </main>
+</div>
+</body>
+</html>

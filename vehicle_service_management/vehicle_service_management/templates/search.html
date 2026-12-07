@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card">
+    <form method="get" class="search-form">
+        <input type="text" name="q" value="{{ query }}" placeholder="Enter vehicle number, e.g. OD02AB1234" required>
+        <button type="submit" class="btn">Search</button>
+    </form>
+</div>
+
+{% if query %}
+<div class="card">
+    <h3>Vehicles matching "{{ query }}"</h3>
+    {% if vehicles %}
+    <div class="table-wrap">
+        <table>
+            <tr><th>ID</th><th>Vehicle No.</th><th>Owner</th><th>Phone</th><th>Brand</th><th>Model</th><th>Type</th><th>Year</th></tr>
+            {% for v in vehicles %}
+            <tr>
+                <td>{{ v.vehicle_id }}</td><td>{{ v.vehicle_number }}</td><td>{{ v.customer_name }}</td><td>{{ v.phone }}</td>
+                <td>{{ v.brand }}</td><td>{{ v.model }}</td><td>{{ v.vehicle_type }}</td><td>{{ v.year }}</td>
+            </tr>
+            {% endfor %}
+        </table>
+    </div>
+    {% else %}
+    <p class="empty">No vehicle found with this number.</p>
+    {% endif %}
+</div>
+
+{% if services %}
+<div class="card">
+    <h3>Service History</h3>
+    <div class="table-wrap">
+        <table>
+            <tr><th>ID</th><th>Vehicle No.</th><th>Service</th><th>Date</th><th>Status</th><th>Action</th></tr>
+            {% for s in services %}
+            <tr>
+                <td>{{ s.service_id }}</td><td>{{ s.vehicle_number }}</td><td>{{ s.service_type }}</td><td>{{ s.service_date }}</td>
+                <td><span class="badge {{ s.status|replace(' ', '-') }}">{{ s.status }}</span></td>
+                <td><a href="{{ url_for('bill', service_id=s.service_id) }}" class="btn btn-small btn-green">Bill</a></td>
+            </tr>
+            {% endfor %}
+        </table>
+    </div>
+</div>
+{% endif %}
+{% endif %}
+{% endblock %}

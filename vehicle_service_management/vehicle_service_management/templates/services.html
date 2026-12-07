@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="toolbar">
+    <a href="{{ url_for('book_service') }}" class="btn btn-green">+ Book Service</a>
+    <a href="{{ url_for('services') }}" class="btn {{ 'btn-gray' if current }}">All</a>
+    {% for s in statuses %}
+    <a href="{{ url_for('services', status=s) }}" class="btn {{ 'btn-gray' if current != s }}">{{ s }}</a>
+    {% endfor %}
+</div>
+<div class="card">
+    {% if services %}
+    <div class="table-wrap">
+        <table>
+            <tr><th>ID</th><th>Vehicle No.</th><th>Customer</th><th>Service</th><th>Date</th><th>Status</th><th>Actions</th></tr>
+            {% for s in services %}
+            <tr>
+                <td>{{ s.service_id }}</td><td>{{ s.vehicle_number }}</td><td>{{ s.customer_name }}</td>
+                <td>{{ s.service_type }}</td><td>{{ s.service_date }}</td>
+                <td><span class="badge {{ s.status|replace(' ', '-') }}">{{ s.status }}</span></td>
+                <td class="actions">
+                    <a href="{{ url_for('update_service', service_id=s.service_id) }}" class="btn btn-small">Update Status</a>
+                    <a href="{{ url_for('bill', service_id=s.service_id) }}" class="btn btn-small btn-green">Bill</a>
+                    <form method="post" action="{{ url_for('delete_service', service_id=s.service_id) }}"
+                          onsubmit="return confirm('Delete this service booking?');">
+                        <button type="submit" class="btn btn-small btn-red">Delete</button>
+                    </form>
+                </td>
+            </tr>
+            {% endfor %}
+        </table>
+    </div>
+    {% else %}
+    <p class="empty">No service bookings found.</p>
+    {% endif %}
+</div>
+{% endblock %}

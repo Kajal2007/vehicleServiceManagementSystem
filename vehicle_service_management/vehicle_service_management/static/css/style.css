@@ -1,0 +1,93 @@
+/* Simple stylesheet for Vehicle Service Management System */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: Arial, Helvetica, sans-serif; background: #f1f4f9; color: #2d3748; font-size: 15px; }
+a { color: #2b6cb0; text-decoration: none; }
+
+/* Layout: sidebar + content */
+.layout { display: flex; min-height: 100vh; }
+.sidebar { width: 230px; background: #1e293b; color: #fff; padding: 20px 0; flex-shrink: 0; }
+.sidebar h2 { text-align: center; font-size: 20px; padding: 0 15px 8px; }
+.sidebar .admin-name { text-align: center; font-size: 13px; color: #94a3b8; padding-bottom: 18px; border-bottom: 1px solid #334155; }
+.sidebar nav { margin-top: 12px; }
+.sidebar nav a { display: block; color: #cbd5e1; padding: 12px 24px; }
+.sidebar nav a:hover { background: #334155; color: #fff; }
+.sidebar nav a.active { background: #2b6cb0; color: #fff; }
+.content { flex: 1; padding: 25px; min-width: 0; }
+.content h1 { font-size: 24px; margin-bottom: 20px; }
+
+/* Cards and stat boxes */
+.card { background: #fff; border-radius: 8px; padding: 20px; margin-bottom: 20px; box-shadow: 0 1px 4px rgba(0,0,0,0.1); }
+.card h3 { margin-bottom: 14px; }
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 15px; margin-bottom: 20px; }
+.stat { background: #fff; border-radius: 8px; padding: 18px; border-left: 5px solid #2b6cb0; box-shadow: 0 1px 4px rgba(0,0,0,0.1); }
+.stat .number { font-size: 28px; font-weight: bold; }
+.stat .label { color: #718096; font-size: 14px; }
+.stat.yellow { border-color: #d69e2e; } .stat.blue { border-color: #3182ce; }
+.stat.green { border-color: #38a169; } .stat.purple { border-color: #805ad5; }
+
+/* Tables */
+.table-wrap { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; background: #fff; }
+th, td { padding: 10px 12px; text-align: left; border-bottom: 1px solid #e2e8f0; white-space: nowrap; }
+th { background: #edf2f7; font-size: 14px; }
+tr:hover td { background: #f7fafc; }
+.empty { padding: 20px; text-align: center; color: #718096; }
+
+/* Buttons */
+.btn { display: inline-block; padding: 8px 14px; border: none; border-radius: 5px; background: #2b6cb0; color: #fff; font-size: 14px; cursor: pointer; }
+.btn:hover { background: #2c5282; }
+.btn-green { background: #38a169; } .btn-green:hover { background: #2f855a; }
+.btn-red { background: #e53e3e; } .btn-red:hover { background: #c53030; }
+.btn-gray { background: #718096; } .btn-gray:hover { background: #4a5568; }
+.btn-small { padding: 5px 10px; font-size: 13px; }
+.actions form { display: inline; }
+.toolbar { margin-bottom: 15px; display: flex; gap: 8px; flex-wrap: wrap; }
+
+/* Forms */
+.form-card { max-width: 600px; }
+.form-group { margin-bottom: 15px; }
+label { display: block; font-weight: bold; margin-bottom: 5px; }
+input, select, textarea { width: 100%; padding: 10px; border: 1px solid #cbd5e0; border-radius: 5px; font-size: 15px; font-family: inherit; }
+input:focus, select:focus, textarea:focus { outline: none; border-color: #2b6cb0; }
+.search-form { display: flex; gap: 8px; max-width: 500px; }
+.search-form input { flex: 1; }
+
+/* Messages and status badges */
+.message { padding: 12px 15px; border-radius: 5px; margin-bottom: 15px; }
+.message.success { background: #c6f6d5; color: #22543d; }
+.message.error { background: #fed7d7; color: #742a2a; }
+.badge { padding: 4px 10px; border-radius: 12px; font-size: 12px; font-weight: bold; }
+.badge.Pending { background: #fefcbf; color: #744210; }
+.badge.In-Progress { background: #bee3f8; color: #2a4365; }
+.badge.Completed { background: #c6f6d5; color: #22543d; }
+
+/* Login page */
+.login-page { display: flex; align-items: center; justify-content: center; min-height: 100vh; padding: 15px; background: #1e293b; }
+.login-box { background: #fff; padding: 30px; border-radius: 8px; width: 100%; max-width: 380px; }
+.login-box h2 { text-align: center; margin-bottom: 5px; }
+.login-box p.sub { text-align: center; color: #718096; margin-bottom: 20px; }
+.login-box .btn { width: 100%; padding: 11px; }
+
+/* Bill */
+.bill { max-width: 700px; }
+.bill-header { text-align: center; border-bottom: 2px solid #2d3748; padding-bottom: 10px; margin-bottom: 15px; }
+.bill-info { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 15px; margin-bottom: 15px; }
+.bill td.right, .bill th.right { text-align: right; }
+.bill .total-row td { font-weight: bold; font-size: 17px; background: #edf2f7; }
+
+/* Responsive: sidebar moves to the top on small screens */
+@media (max-width: 800px) {
+    .layout { flex-direction: column; }
+    .sidebar { width: 100%; padding: 12px 0; }
+    .sidebar nav { display: flex; flex-wrap: wrap; justify-content: center; }
+    .sidebar nav a { padding: 8px 12px; }
+    .content { padding: 15px; }
+}
+
+/* Print only the bill */
+@media print {
+    .sidebar, .no-print, .message { display: none; }
+    body { background: #fff; }
+    .content { padding: 0; }
+    .card { box-shadow: none; }
+}

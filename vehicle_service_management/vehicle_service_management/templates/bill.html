@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card bill">
+    <div class="bill-header">
+        <h2>Vehicle Service Center</h2>
+        <p>Service Bill</p>
+    </div>
+    <div class="bill-info">
+        <div>
+            <b>Customer:</b> {{ s.customer_name }}<br>
+            <b>Phone:</b> {{ s.phone }}<br>
+            <b>Address:</b> {{ s.address }}
+        </div>
+        <div>
+            <b>Bill No:</b> {{ "BILL-%04d"|format(s.service_id) }}<br>
+            <b>Bill Date:</b> {{ today }}<br>
+            <b>Service Date:</b> {{ s.service_date }}<br>
+            <b>Status:</b> {{ s.status }}
+        </div>
+    </div>
+    <p><b>Vehicle:</b> {{ s.vehicle_number }} - {{ s.brand }} {{ s.model }}</p>
+    <p><b>Service:</b> {{ s.service_type }}</p>
+    <br>
+    <div class="table-wrap">
+        <table>
+            <tr><th>Description</th><th class="right">Amount (₹)</th></tr>
+            <tr><td>Labour Charge</td><td class="right">{{ '%.2f'|format(labour) }}</td></tr>
+            <tr><td>Parts Charge</td><td class="right">{{ '%.2f'|format(parts) }}</td></tr>
+            <tr><td>Sub Total</td><td class="right">{{ '%.2f'|format(subtotal) }}</td></tr>
+            <tr><td>GST (18%)</td><td class="right">{{ '%.2f'|format(gst) }}</td></tr>
+            <tr class="total-row"><td>Total Amount</td><td class="right">{{ '%.2f'|format(total) }}</td></tr>
+        </table>
+    </div>
+    {% if s.status != 'Completed' %}
+    <p class="message error no-print" style="margin-top:15px;">Note: this service is not completed yet. Update the status and charges before giving the final bill to the customer.</p>
+    {% endif %}
+    <br>
+    <button onclick="window.print()" class="btn no-print">Print Bill</button>
+    <a href="{{ url_for('services') }}" class="btn btn-gray no-print">Back</a>
+</div>
+{% endblock %}

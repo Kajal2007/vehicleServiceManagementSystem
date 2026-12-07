@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card">
+    <p class="message error">Something went wrong: {{ message }}</p>
+    <p>Check that MySQL is running, the database script was executed, and the password in <b>database.py</b> is correct.</p>
+    <br>
+    <a href="{{ url_for('dashboard') }}" class="btn">Back to Dashboard</a>
+</div>
+{% endblock %}
